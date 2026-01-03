@@ -29,4 +29,22 @@ export class UsersService {
   async findAll() {
     return this.userRepo.find();
   }
+
+  async findByEmail(email: string) {
+    return this.userRepo.findOne({
+      where: { email },
+    });
+  }
+
+  async findByRole(role: Role) {
+    return this.userRepo.find({
+      where: { role },
+    });
+  }
+
+  async findById(id: number) {
+    return this.userRepo.findOne({
+      where: { id },
+    });
+  }
 }
